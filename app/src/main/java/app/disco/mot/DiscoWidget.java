@@ -194,17 +194,7 @@ public class DiscoWidget extends AppWidgetProvider {
                 p.setTextSize(size);
             }
             float base = y + size * 0.9f;
-            float off = size * 0.09f;
-            p.setStrokeJoin(Paint.Join.ROUND);
-            p.setStrokeWidth(size * 0.08f);
-            p.setColor(INK);
-            p.setStyle(Paint.Style.FILL_AND_STROKE);
-            c.drawText(word, x0 + off, base + off, p);
-            p.setStyle(Paint.Style.STROKE);
-            c.drawText(word, x0, base, p);
-            p.setStyle(Paint.Style.FILL);
-            p.setColor(0xFFFFFFFF);
-            c.drawText(word, x0, base, p);
+            outlined(c, word, x0, base, p, size);
             y = base + size * 0.3f + 6 * s;
 
             // la définition, coupée proprement si la place manque
@@ -214,13 +204,56 @@ public class DiscoWidget extends AppWidgetProvider {
             tp.setTextSize(13 * s);
             drawBlock(c, w.getString(2), tp, x0, y, aw, yMax);
         } else {
-            c.drawText("LES MOTS DE LA SEMAINE", x0, y + 11 * s, label);
-            y += 11 * s + 8 * s;
+            // même graphisme que le récap de l'appli
+            LocalDate mon = today.minusDays(dow);
+            DateTimeFormatter fr = DateTimeFormatter.ofPattern("EEE d MMM", Locale.FRENCH);
+            float availH = yMax - y;
 
-            // les 5 mots, chacun avec sa définition
+            // pastille noire « 5 », dates et étiquette « récap du week-end »
+            float bd = Math.max(22 * s, Math.min(40 * s, availH * 0.16f));
+            c.save();
+            c.rotate(-8f, x0 + bd / 2f, y + bd / 2f);
+            Paint badge = new Paint(Paint.ANTI_ALIAS_FLAG);
+            badge.setColor(INK);
+            c.drawCircle(x0 + bd / 2f, y + bd / 2f, bd / 2f, badge);
+            badge.setColor(0xFFFFFFFF);
+            badge.setTypeface(dela(ctx));
+            badge.setTextSize(bd * 0.46f);
+            badge.setTextAlign(Paint.Align.CENTER);
+            c.drawText("5", x0 + bd / 2f, y + bd / 2f + bd * 0.17f, badge);
+            c.restore();
+
+            float tx = x0 + bd + 10 * s, tw = aw - bd - 10 * s;
+            label.setTextSize(Math.min(11 * s, bd * 0.32f));
+            String range = "du " + mon.format(fr) + " au " + mon.plusDays(4).format(fr);
+            c.drawText(TextUtils.ellipsize(range, label, tw, TextUtils.TruncateAt.END).toString(), tx, y + bd * 0.4f, label);
+            TextPaint pill = new TextPaint(label);
+            pill.setTextSize(Math.min(10 * s, bd * 0.28f));
+            String pt = "récap du week-end";
+            float pw = pill.measureText(pt), ph = pill.getTextSize() * 1.5f, py = y + bd * 0.52f;
+            Paint pb = new Paint(Paint.ANTI_ALIAS_FLAG);
+            pb.setStyle(Paint.Style.STROKE);
+            pb.setColor(INK);
+            pb.setStrokeWidth(1.6f * s);
+            c.drawRoundRect(new RectF(tx, py, tx + pw + 12 * s, py + ph), ph / 2f, ph / 2f, pb);
+            c.drawText(pt, tx + 6 * s, py + ph * 0.7f, pill);
+            y += bd + 8 * s;
+
+            // titre en lettres massives, contour noir et ombre
+            Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
+            tp.setTypeface(dela(ctx));
+            String title = "LES MOTS DE LA SEMAINE";
+            float ts = Math.min(24 * s, availH * 0.1f);
+            tp.setTextSize(ts);
+            while (tp.measureText(title) > aw - ts * 0.12f && ts > 9 * s) { ts -= 0.5f * s; tp.setTextSize(ts); }
+            float tb = y + ts * 0.9f;
+            outlined(c, title, x0, tb, tp, ts);
+            y = tb + ts * 0.3f + 8 * s;
+
+            // les 5 lignes : jour, mot, définition, séparées par un trait noir
             float rowH = (yMax - y) / 5f;
-            float size = Math.max(8 * s, Math.min(14 * s, rowH * 0.5f));
-            boolean stacked = rowH >= size * 2.5f;   // assez de place : définition sous le mot
+            float size = Math.max(8 * s, Math.min(15 * s, rowH * 0.42f));
+            boolean stacked = rowH >= size * 2.5f;
             Paint wp = new Paint(Paint.ANTI_ALIAS_FLAG);
             wp.setTypeface(dela(ctx));
             wp.setColor(INK);
@@ -228,35 +261,57 @@ public class DiscoWidget extends AppWidgetProvider {
             TextPaint dp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
             dp.setTypeface(body);
             dp.setColor(INK);
-            dp.setTextSize(size * 0.9f);
+            dp.setTextSize(Math.max(8 * s, size * 0.82f));
+            TextPaint dayP = new TextPaint(label);
+            dayP.setTextSize(Math.max(7.5f * s, size * 0.62f));
+            float col = dayP.measureText("MER.") + 10 * s;
             Paint rule = new Paint();
             rule.setColor(INK);
-            rule.setStrokeWidth(Math.max(1, 1.2f * s));
+            rule.setStrokeWidth(Math.max(1, 2f * s));
+            float cw = aw - col;
 
             for (int i = 0; i < 5; i++) {
                 JSONArray e = all.getJSONArray((int) Math.floorMod(wk * 5 + i, (long) L));
-                String word = TextUtils.ellipsize(e.getString(0).toUpperCase(Locale.FRENCH), new TextPaint(wp), aw, TextUtils.TruncateAt.END).toString();
+                String word = TextUtils.ellipsize(e.getString(0).toUpperCase(Locale.FRENCH), new TextPaint(wp), cw, TextUtils.TruncateAt.END).toString();
+                String dayName = mon.plusDays(i).format(DateTimeFormatter.ofPattern("EEE", Locale.FRENCH)).toUpperCase(Locale.FRENCH);
                 float rt = y + i * rowH;
-                if (i > 0) c.drawLine(x0, rt, x0 + aw, rt, rule);
+                c.drawLine(x0, rt, x0 + aw, rt, rule);
                 if (stacked) {
-                    float base = rt + (rowH - size * 2.2f) / 2f + size;
-                    c.drawText(word, x0, base, wp);
-                    int lines = Math.max(1, (int) ((rowH - size * 1.4f) / (dp.getFontSpacing() * 1.05f)));
-                    drawBlock(c, e.getString(2), dp, x0, base + size * 0.3f, aw, Math.min(rt + rowH, base + size * 0.3f + lines * dp.getFontSpacing() * 1.12f));
+                    float base = rt + 5 * s + size;
+                    c.drawText(dayName, x0, base, dayP);
+                    c.drawText(word, x0 + col, base, wp);
+                    float dy = base + size * 0.3f;
+                    drawBlock(c, e.getString(2), dp, x0 + col, dy, cw, rt + rowH - 2 * s);
                 } else {
                     float base = rt + rowH / 2f + size * 0.35f;
+                    c.drawText(dayName, x0, base, dayP);
                     float ww = wp.measureText(word);
-                    c.drawText(word, x0, base, wp);
-                    float rest = aw - ww - 8 * s;
+                    c.drawText(word, x0 + col, base, wp);
+                    float rest = cw - ww - 8 * s;
                     if (rest > 20 * s) {
                         String d = TextUtils.ellipsize(e.getString(2), dp, rest, TextUtils.TruncateAt.END).toString();
-                        c.drawText(d, x0 + ww + 8 * s, base, dp);
+                        c.drawText(d, x0 + col + ww + 8 * s, base, dp);
                     }
                 }
             }
         }
         c.restore();
         return bmp;
+    }
+
+    /** Lettres blanches, contour noir et ombre noire décalée, comme dans l'appli. */
+    private static void outlined(Canvas c, String t, float x, float base, Paint p, float size) {
+        float off = size * 0.09f;
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setStrokeWidth(size * 0.08f);
+        p.setColor(INK);
+        p.setStyle(Paint.Style.FILL_AND_STROKE);
+        c.drawText(t, x + off, base + off, p);
+        p.setStyle(Paint.Style.STROKE);
+        c.drawText(t, x, base, p);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFFFFFFFF);
+        c.drawText(t, x, base, p);
     }
 
     private static void drawBlock(Canvas c, String text, TextPaint tp, float x, float y, float width, float yMax) {
