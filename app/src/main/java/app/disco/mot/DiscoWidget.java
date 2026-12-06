@@ -215,24 +215,45 @@ public class DiscoWidget extends AppWidgetProvider {
             drawBlock(c, w.getString(2), tp, x0, y, aw, yMax);
         } else {
             c.drawText("LES MOTS DE LA SEMAINE", x0, y + 11 * s, label);
-            y += 11 * s + 10 * s;
-            StringBuilder sb = new StringBuilder();
+            y += 11 * s + 8 * s;
+
+            // les 5 mots, chacun avec sa définition
+            float rowH = (yMax - y) / 5f;
+            float size = Math.max(8 * s, Math.min(14 * s, rowH * 0.5f));
+            boolean stacked = rowH >= size * 2.5f;   // assez de place : définition sous le mot
+            Paint wp = new Paint(Paint.ANTI_ALIAS_FLAG);
+            wp.setTypeface(dela(ctx));
+            wp.setColor(INK);
+            wp.setTextSize(size);
+            TextPaint dp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            dp.setTypeface(body);
+            dp.setColor(INK);
+            dp.setTextSize(size * 0.9f);
+            Paint rule = new Paint();
+            rule.setColor(INK);
+            rule.setStrokeWidth(Math.max(1, 1.2f * s));
+
             for (int i = 0; i < 5; i++) {
-                if (i > 0) sb.append("  ·  ");
-                sb.append(all.getJSONArray((int) Math.floorMod(wk * 5 + i, (long) L)).getString(0).toUpperCase(Locale.FRENCH));
+                JSONArray e = all.getJSONArray((int) Math.floorMod(wk * 5 + i, (long) L));
+                String word = TextUtils.ellipsize(e.getString(0).toUpperCase(Locale.FRENCH), new TextPaint(wp), aw, TextUtils.TruncateAt.END).toString();
+                float rt = y + i * rowH;
+                if (i > 0) c.drawLine(x0, rt, x0 + aw, rt, rule);
+                if (stacked) {
+                    float base = rt + (rowH - size * 2.2f) / 2f + size;
+                    c.drawText(word, x0, base, wp);
+                    int lines = Math.max(1, (int) ((rowH - size * 1.4f) / (dp.getFontSpacing() * 1.05f)));
+                    drawBlock(c, e.getString(2), dp, x0, base + size * 0.3f, aw, Math.min(rt + rowH, base + size * 0.3f + lines * dp.getFontSpacing() * 1.12f));
+                } else {
+                    float base = rt + rowH / 2f + size * 0.35f;
+                    float ww = wp.measureText(word);
+                    c.drawText(word, x0, base, wp);
+                    float rest = aw - ww - 8 * s;
+                    if (rest > 20 * s) {
+                        String d = TextUtils.ellipsize(e.getString(2), dp, rest, TextUtils.TruncateAt.END).toString();
+                        c.drawText(d, x0 + ww + 8 * s, base, dp);
+                    }
+                }
             }
-            TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-            tp.setColor(INK);
-            tp.setTypeface(dela(ctx));
-            float size = 22 * s;
-            StaticLayout lay;
-            while (true) {
-                tp.setTextSize(size);
-                lay = StaticLayout.Builder.obtain(sb, 0, sb.length(), tp, (int) aw).setLineSpacing(0, 1.1f).build();
-                if (lay.getHeight() <= yMax - y || size <= 10 * s) break;
-                size -= s;
-            }
-            drawBlock(c, sb.toString(), tp, x0, y, aw, yMax);
         }
         c.restore();
         return bmp;
