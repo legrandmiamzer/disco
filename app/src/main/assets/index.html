@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Archivo:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphique, franc, un brin street — noir et blanc pur
+   IDEA: un bout de feuille arraché, scotché sur un mur peint en noir
+   PICTURE: le papier déchiré, le mot en lettres massives, des gribouillis autour
+   COLOUR and TYPE: noir #0c0c0c, blanc #fff, aucune autre teinte ; Dela Gothic One + Archivo
+   LAYOUT: le bout de papier au centre, boutons dessous, petits formats et favoris ensuite */
+:root{color-scheme:dark;--bg:#0c0c0c;--paper:#fff;--ink:#0c0c0c;--chalk:#f4f4f4;--dim:#a9a9a9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--chalk);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M150 110l10 20 20 4-20 6-10 20-6-20-20-6 20-4z'/%3E%3Cpath d='M120 200l20-20m-10 20l20-20m-10 20l20-20'/%3E%3C/svg%3E")}
+h1,h2,.word,.badge b{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.torn{filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.torn>*{background:var(--paper);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:680px;margin:0 auto;padding-bottom:4px}
+.top h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 8px;color:var(--bg);-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:5px 5px 0 #fff;letter-spacing:.01em}
+.top p{margin:0;color:var(--dim)}
+</style>
+<header class="band top">
+  <h1>Disco</h1>
+  <p>Un nouveau mot français chaque jour de la semaine, et le week-end, les cinq mots à revoir.</p>
+</header>
+
+<style>
+.stage{max-width:680px;margin:0 auto;padding-top:20px}
+.torn.main{transform:rotate(-1.2deg)}
+.scrap{position:relative;padding:44px 30px 46px}
+.tape{position:absolute;z-index:2;top:2px;left:50%;width:120px;height:32px;transform:translateX(-50%) rotate(3deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,rgba(235,235,235,.75) 6px 12px);border:1px solid rgba(0,0,0,.08)}
+.enter{animation:slap .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slap{from{opacity:0;transform:rotate(-6deg) scale(.92) translateY(-20px)}to{opacity:1}}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.badge{flex:none;width:66px;height:66px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transform:rotate(-8deg)}
+.badge b{font-size:28px;line-height:1}
+.when{white-space:pre-line;font-weight:600;text-transform:capitalize;line-height:1.3}
+.nat{display:inline-block;font-size:14px;font-weight:800;text-transform:lowercase;border:2px solid var(--ink);border-radius:999px;padding:1px 12px;margin-top:4px}
+.wordbox{position:relative;margin:6px 0 18px}
+.word{font-size:clamp(32px,8vw,60px);line-height:1.02;margin:0;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke;text-shadow:6px 6px 0 var(--ink);overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:.02em}
+.def{font-size:18px;margin:0 0 16px;max-width:60ch}
+.ex{margin:0;font-style:italic;padding:12px 16px;background:var(--ink);color:#fff;transform:rotate(.6deg);display:inline-block}
+.doodle{position:absolute;pointer-events:none}
+.d1{right:18px;top:40px;width:54px}
+.wkt{font-size:clamp(26px,6vw,40px);margin:4px 0 20px;text-wrap:balance}
+.wk{list-style:none;margin:0;padding:0}
+.wkItem{width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);padding:12px 4px;display:grid;grid-template-columns:3.6em minmax(0,1fr);column-gap:12px;align-items:baseline;color:var(--ink);min-height:44px}
+.wkItem .dd{font-weight:800;text-transform:uppercase;font-size:13px;grid-row:span 2}
+.wkItem b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(20px,4.5vw,28px);text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere}
+.wkItem .df{font-size:15px;line-height:1.4}
+.wkItem:hover b,.wkItem:focus-visible b{text-decoration:underline;text-decoration-thickness:3px}
+.wkItem:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;justify-content:center}
+.bar button{min-height:46px;padding:0 18px;border:2px solid #fff;background:var(--bg);font-weight:800;box-shadow:4px 4px 0 #fff;transition:transform .1s,box-shadow .1s}
+.bar button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #fff}
+.bar button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.bar .fav[aria-pressed=true]{background:#fff;color:var(--ink)}
+.msg{text-align:center;color:var(--dim);font-size:14px;min-height:22px;margin-top:10px}
+@media(max-width:520px){.scrap{padding:40px 20px 42px}.d1{display:none}}
+</style>
+<main class="band stage">
+  <div class="torn main" id="wrap">
+    <article class="scrap" id="card" aria-live="polite" data-tear>
+      <div class="tape" aria-hidden="true"></div>
+      <svg class="doodle d1" viewBox="0 0 60 60" fill="none" stroke="#0c0c0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 4l7 17 18 2-14 11 5 18-16-10-16 10 5-18L5 23l18-2z"/></svg>
+            <div id="dayView">
+      <div class="head">
+        <div class="badge"><b id="dNum"></b></div>
+        <div><div class="when" id="dTxt"></div><span class="nat" id="nat"></span></div>
+      </div>
+      <div class="wordbox">
+        <div class="word" id="word"></div>
+      </div>
+      <p class="def" id="def"></p>
+      <p class="ex" id="ex"></p>
+      </div>
+      <div id="weekView" hidden>
+        <div class="head">
+          <div class="badge"><b>5</b></div>
+          <div><div class="when" id="wkTxt"></div><span class="nat">récap du week-end</span></div>
+        </div>
+        <div class="word wkt">Les mots de la semaine</div>
+        <ol class="wk" id="wkList"></ol>
+      </div>
+    </article>
+  </div>
+  <div class="bar">
+    <button id="prev">← Veille</button>
+    <button id="today">Aujourd'hui</button>
+    <button id="next">Lendemain →</button>
+    <button id="fav" class="fav" aria-pressed="false">☆ Favori</button>
+    <button id="copy">Copier</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</main>
+
+<style>
+.minis{max-width:900px;margin:0 auto}
+.minis h2,.favs h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+.minis>p,.favs>p{color:var(--dim);margin:0 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.w{padding:22px 18px}
+.w small{display:block;font-weight:800;font-size:13px;text-transform:capitalize}
+.w .word{-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink);margin:6px 0 4px}
+.sq{width:170px;height:170px;display:flex;flex-direction:column}
+.sq .word{font-size:19px;margin-top:auto}
+.sq .nat{font-size:12px;align-self:flex-start;border-width:1.5px}
+.sq .word.wkmode{font-size:14px;line-height:1.35;-webkit-text-stroke:0;text-shadow:none;color:var(--ink);margin-top:auto}
+.tilt-a{transform:rotate(2deg)}.tilt-b{transform:rotate(-1.5deg)}
+.wide{width:min(360px,100%);min-height:170px}
+.wide .word{font-size:25px}
+.wide p{margin:0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<section class="band minis">
+  <h2>En format widget</h2>
+  <p>Le mot du jour en petit et en moyen format, comme sur un écran d'accueil.</p>
+  <div class="row">
+    <div class="torn tilt-a"><div class="w sq" data-tear><small id="sqDate"></small><span class="nat" id="sqNat"></span><div class="word" id="sqWord"></div></div></div>
+    <div class="torn tilt-b"><div class="w wide" data-tear><small id="wDate"></small><div class="word" id="wWord"></div><p id="wDef"></p></div></div>
+  </div>
+</section>
+
+<style>
+.favs{max-width:900px;margin:0 auto;padding-top:0}
+.favs ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.favs li div{padding:18px 18px 20px}
+.favs li b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:21px;display:block;margin-bottom:4px}
+.favs li span{font-size:15px}
+.favs li:nth-child(odd){transform:rotate(-1deg)}.favs li:nth-child(even){transform:rotate(1deg)}
+.empty{color:var(--dim);font-style:italic}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:0 16px 32px}
+</style>
+<section class="band favs">
+  <h2>Mes mots favoris</h2>
+  <p>Les mots que tu as marqués d'une étoile, gardés sur cet appareil.</p>
+  <ul id="favList"></ul>
+</section>
+<footer><span id="count"></span> mots en réserve : un nouveau du lundi au vendredi, le récap le samedi et le dimanche.</footer>
+
+<script>
+{
+const W=[
+["sérendipité", "nom féminin", "Le don de tomber par hasard sur une découverte heureuse alors qu'on cherchait tout autre chose.", "C'est par pure sérendipité qu'elle a trouvé ce livre rare au fond d'un carton."],
+["apophtegme", "nom masculin", "Une parole brève et mémorable, qui frappe par sa justesse.", "Mon grand-père avait un apophtegme pour chaque situation."],
+["procrastiner", "verbe", "Repousser sans cesse au lendemain ce qu'on pourrait faire tout de suite.", "J'ai procrastiné toute la semaine, et le dossier est toujours sur mon bureau."],
+["nyctalope", "adjectif", "Se dit d'un être capable de voir dans l'obscurité.", "Le chat, nyctalope, traversa la pièce sans rien heurter."],
+["mansuétude", "nom féminin", "Une bonté indulgente, portée au pardon.", "Le jury a fait preuve de mansuétude envers ce candidat ému."],
+["pétrichor", "nom masculin", "L'odeur particulière de la terre sèche quand la pluie se met à tomber.", "Après l'orage, tout le jardin sentait le pétrichor."],
+["atermoyer", "verbe", "Chercher des délais, remettre une décision à plus tard.", "Inutile d'atermoyer : il faut répondre avant vendredi."],
+["galimatias", "nom masculin", "Un discours si embrouillé qu'on n'y comprend rien.", "Le mode d'emploi n'était qu'un galimatias traduit à la hâte."],
+["vergogne", "nom féminin", "La honte, le sens de la pudeur ; s'emploie surtout dans « sans vergogne ».", "Il a pris la dernière part sans vergogne."],
+["pérégrination", "nom féminin", "Un voyage long, plein de détours et d'étapes.", "Ses pérégrinations l'ont mené de Brest à Vladivostok."],
+["ataraxie", "nom féminin", "Une tranquillité de l'âme que rien ne vient troubler.", "Assis face à la mer, il atteignait une sorte d'ataraxie."],
+["épistolaire", "adjectif", "Qui se rapporte aux lettres qu'on s'échange.", "Leur amitié est restée épistolaire pendant vingt ans."],
+["pusillanime", "adjectif", "Qui manque de courage et craint de prendre des risques.", "Une réponse pusillanime n'aurait rien réglé."],
+["thuriféraire", "nom masculin", "Un admirateur zélé, qui encense quelqu'un sans retenue.", "Le ministre était entouré de ses thuriféraires."],
+["logorrhée", "nom féminin", "Un flot de paroles que rien ne semble pouvoir arrêter.", "Sa logorrhée a occupé toute la réunion."],
+["acrimonie", "nom féminin", "Une mauvaise humeur mordante qui perce dans les paroles.", "Elle répondit avec une pointe d'acrimonie."],
+["velléité", "nom féminin", "Une intention trop faible pour aboutir à un acte.", "Il a eu quelques velléités de se mettre au sport."],
+["billevesée", "nom féminin", "Une idée creuse, une sornette sans fondement.", "Ne crois pas ces billevesées sur la fin du monde."],
+["ineffable", "adjectif", "Si intense qu'aucun mot ne parvient à l'exprimer.", "Un bonheur ineffable l'envahit en voyant l'enfant."],
+["hiémal", "adjectif", "Qui appartient à l'hiver ou se produit pendant l'hiver.", "Le sommeil hiémal de la marmotte dure plusieurs mois."],
+["désuet", "adjectif", "Passé de mode, qui a le charme ou le défaut de l'ancien.", "Ce salon a un charme désuet qui me plaît."],
+["pantagruélique", "adjectif", "Se dit d'un repas d'une abondance démesurée.", "Le banquet de mariage fut pantagruélique."],
+["rasséréner", "verbe", "Ramener le calme et la confiance chez quelqu'un.", "Ses paroles ont rasséréné toute l'équipe."],
+["coquecigrue", "nom féminin", "Une absurdité, une chimère ridicule.", "Il nous raconte encore ses coquecigrues."],
+["palimpseste", "nom masculin", "Un parchemin effacé puis réécrit ; par extension, ce qui superpose plusieurs couches de sens.", "La ville est un palimpseste où chaque époque a laissé sa trace."],
+["badinage", "nom masculin", "Une manière légère et enjouée de parler ou d'agir.", "Leur badinage amusait toute la tablée."],
+["céruléen", "adjectif", "D'un bleu clair, couleur de ciel.", "Un lac céruléen s'étendait au pied des montagnes."],
+["flagorneur", "nom masculin", "Celui qui flatte bassement pour obtenir des faveurs.", "Le patron se méfiait des flagorneurs."],
+["imbroglio", "nom masculin", "Une situation confuse et compliquée, difficile à démêler.", "Cet imbroglio administratif a duré six mois."],
+["lambiner", "verbe", "Agir avec une lenteur exaspérante.", "Arrête de lambiner, on va rater le bus !"],
+["mirifique", "adjectif", "Merveilleux, extraordinaire ; souvent employé avec ironie.", "Il nous promettait des bénéfices mirifiques."],
+["obséquieux", "adjectif", "Poli et empressé à l'excès, jusqu'à la servilité.", "Le serveur, obséquieux, s'inclinait à chaque phrase."],
+["panacée", "nom féminin", "Un remède supposé guérir tous les maux.", "Le numérique n'est pas une panacée."],
+["quolibet", "nom masculin", "Une plaisanterie moqueuse lancée à quelqu'un.", "Il est sorti de scène sous les quolibets."],
+["sibyllin", "adjectif", "Dont le sens reste obscur, mystérieux.", "Elle m'a laissé un message sibyllin."],
+["tergiverser", "verbe", "Hésiter et user de détours pour éviter de décider.", "Assez tergiversé : on part demain."],
+["ubuesque", "adjectif", "D'une absurdité grotesque, presque comique.", "La situation devenait franchement ubuesque."],
+["vétille", "nom féminin", "Une chose insignifiante, sans importance.", "Ils se disputent pour des vétilles."],
+["alacrité", "nom féminin", "Une vivacité gaie et entraînante.", "Elle s'est mise au travail avec alacrité."],
+["brimborion", "nom masculin", "Un petit objet sans valeur, une babiole.", "L'étagère était couverte de brimborions."],
+["dithyrambe", "nom masculin", "Un éloge enthousiaste, souvent exagéré.", "La critique lui a consacré un véritable dithyrambe."],
+["esbroufe", "nom féminin", "Un étalage d'assurance destiné à impressionner.", "Tout cela, c'est de l'esbroufe."],
+["faconde", "nom féminin", "Une grande facilité à parler, parfois envahissante.", "Le camelot vendait tout grâce à sa faconde."],
+["hurluberlu", "nom masculin", "Une personne extravagante, qui agit sans réfléchir.", "Quel hurluberlu, ce voisin qui tond à minuit !"],
+["incunable", "nom masculin", "Un livre imprimé aux tout débuts de l'imprimerie, avant 1501.", "La bibliothèque conserve plusieurs incunables."],
+["jactance", "nom féminin", "Une vantardise prétentieuse.", "Sa jactance finissait par lasser tout le monde."],
+["lénifiant", "adjectif", "Qui apaise, mais aussi qui endort la vigilance.", "Le discours officiel était lénifiant."],
+["marmoréen", "adjectif", "Qui a la blancheur ou la froideur du marbre.", "Elle l'écouta, le visage marmoréen."],
+["parangon", "nom masculin", "Un modèle parfait, un exemple accompli.", "Il passait pour un parangon de vertu."],
+["rémanence", "nom féminin", "La persistance d'un effet après la disparition de sa cause.", "La rémanence d'une image sur la rétine."],
+["saugrenu", "adjectif", "Bizarre et inattendu, jusqu'au ridicule.", "Quelle idée saugrenue de se baigner en décembre !"],
+["turpitude", "nom féminin", "Une conduite honteuse, une bassesse.", "Le roman expose les turpitudes de la cour."],
+["vespéral", "adjectif", "Qui appartient au soir.", "La lumière vespérale dorait les façades."],
+["chafouin", "adjectif", "Qui a une mine sournoise et rusée.", "Il nous regardait d'un air chafouin."],
+["pandiculation", "nom féminin", "L'étirement des membres qui accompagne souvent le bâillement.", "Le chat s'est réveillé dans une longue pandiculation."],
+["psittacisme", "nom masculin", "La répétition mécanique de mots qu'on ne comprend pas.", "Apprendre par cœur sans comprendre, c'est du psittacisme."],
+["abscons", "adjectif", "Difficile à comprendre, obscur.", "Ce contrat est rédigé dans un jargon abscons."],
+["rodomontade", "nom féminin", "Une fanfaronnade, une vantardise bruyante.", "Ses rodomontades ne trompent personne."],
+["philistin", "nom masculin", "Une personne indifférente aux arts et à la culture.", "Seul un philistin bouderait ce concert."],
+["apocryphe", "adjectif", "Dont l'authenticité est douteuse.", "Cette citation de Voltaire est apocryphe."],
+["bisbille", "nom féminin", "Une petite querelle sans gravité.", "Les deux sœurs sont encore en bisbille."],
+["embrouillamini", "nom masculin", "Un grand désordre, une confusion inextricable.", "Quel embrouillamini dans ces câbles !"],
+["escarcelle", "nom féminin", "Une ancienne bourse ; par extension, l'argent dont on dispose.", "La vente a rempli l'escarcelle de l'association."],
+["cacochyme", "adjectif", "Faible et maladif, se dit surtout d'un vieillard.", "Un vieil oncle cacochyme somnolait au coin du feu."],
+["sycophante", "nom masculin", "Un délateur, quelqu'un qui dénonce par intérêt.", "Le régime s'appuyait sur ses sycophantes."],
+["nonchalance", "nom féminin", "Une attitude détendue, sans hâte ni souci.", "Il traversa la place avec nonchalance."],
+["ostrogoth", "nom masculin", "Une personne bourrue, qui ignore les bonnes manières.", "Quel ostrogoth, il n'a même pas dit bonjour !"],
+["zénith", "nom masculin", "Le point le plus haut du ciel ; au figuré, l'apogée.", "Sa carrière était alors à son zénith."],
+["fat", "adjectif", "Vaniteux et satisfait de soi jusqu'au ridicule.", "Un jeune homme fat, qui se regardait dans chaque vitrine."],
+["abhorrer", "verbe", "Détester profondément, avoir en horreur.", "Il abhorre les réveils avant sept heures."],
+["abnégation", "nom féminin", "Le fait de se sacrifier, de renoncer à soi au profit des autres.", "Les bénévoles ont travaillé avec une belle abnégation."],
+["abroger", "verbe", "Annuler officiellement une loi ou un règlement.", "Le décret a été abrogé l'année suivante."],
+["acariâtre", "adjectif", "D'humeur aigre, toujours prêt à se plaindre ou à se disputer.", "Le concierge acariâtre grondait chaque visiteur."],
+["accointances", "nom féminin pluriel", "Des relations, des fréquentations, souvent jugées douteuses.", "On lui prête des accointances dans le milieu du jeu."],
+["acerbe", "adjectif", "Dur et blessant dans la critique.", "Son commentaire acerbe a jeté un froid."],
+["adage", "nom masculin", "Une formule ancienne qui résume une vérité tirée de l'expérience.", "Comme dit l'adage, la nuit porte conseil."],
+["affabulation", "nom féminin", "Un récit inventé de toutes pièces et présenté comme vrai.", "Son voyage en sous-marin n'était qu'une affabulation."],
+["agapes", "nom féminin pluriel", "Un repas copieux et joyeux entre amis.", "Après le match, place aux agapes !"],
+["aguerri", "adjectif", "Habitué aux difficultés, rendu expérimenté par l'épreuve.", "Une randonneuse aguerrie ne craint pas la pluie."],
+["aigrefin", "nom masculin", "Un escroc qui vit de combines.", "Cet aigrefin a vendu le même terrain trois fois."],
+["alambiqué", "adjectif", "Compliqué à l'excès, tarabiscoté.", "Il m'a fourni une explication alambiquée."],
+["algarade", "nom féminin", "Une querelle vive et soudaine.", "Une algarade a éclaté entre les deux voisins."],
+["allégorie", "nom féminin", "La représentation d'une idée abstraite par une image ou un personnage.", "La statue est une allégorie de la Liberté."],
+["aménité", "nom féminin", "Une amabilité pleine de douceur.", "Elle nous a reçus avec beaucoup d'aménité."],
+["amphigouri", "nom masculin", "Un discours ou un écrit obscur et embrouillé.", "Son rapport est un amphigouri illisible."],
+["anachorète", "nom masculin", "Un ermite qui vit retiré du monde.", "Depuis sa retraite, il vit en anachorète au fond des bois."],
+["anathème", "nom masculin", "Une condamnation solennelle, un blâme sévère.", "Le critique a jeté l'anathème sur le film."],
+["anicroche", "nom féminin", "Un petit obstacle qui gêne le déroulement des choses.", "Le voyage s'est passé sans anicroche."],
+["antienne", "nom féminin", "Un propos que l'on répète sans cesse.", "C'est toujours la même antienne sur le prix de l'essence."],
+["aphorisme", "nom masculin", "Une formule brève qui résume une pensée.", "Ses carnets sont remplis d'aphorismes."],
+["apanage", "nom masculin", "Ce qui appartient en propre à quelqu'un, un privilège exclusif.", "La curiosité n'est pas l'apanage de la jeunesse."],
+["aparté", "nom masculin", "Des paroles échangées à l'écart du groupe.", "Ils ont réglé l'affaire en aparté."],
+["apostropher", "verbe", "Interpeller quelqu'un brusquement.", "Un passant a apostrophé le maire dans la rue."],
+["appétence", "nom féminin", "Un désir, une envie marquée pour quelque chose.", "Il montre une vraie appétence pour les langues."],
+["arcanes", "nom masculin pluriel", "Les secrets, les mystères d'un domaine.", "Elle connaît tous les arcanes de l'administration."],
+["aréopage", "nom masculin", "Une assemblée de personnes savantes ou importantes.", "Le projet sera présenté devant un aréopage d'experts."],
+["arguties", "nom féminin pluriel", "Des raisonnements trop subtils et sans intérêt.", "Épargne-nous tes arguties et va droit au but."],
+["atavisme", "nom masculin", "Un trait hérité des ancêtres qui réapparaît.", "Il cuisine comme sa grand-mère, c'est de l'atavisme."],
+["atrabilaire", "adjectif", "D'humeur sombre et irritable.", "Un vieux critique atrabilaire tenait la rubrique."],
+["avanie", "nom féminin", "Un affront, une humiliation publique.", "Il a subi bien des avanies avant d'être reconnu."],
+["babiller", "verbe", "Parler beaucoup et de choses légères.", "Le bébé babillait dans son berceau."],
+["bachoter", "verbe", "Préparer un examen de façon intensive, en apprenant par cœur.", "Elle a bachoté tout le week-end."],
+["baliverne", "nom féminin", "Un propos futile, une sornette.", "Ne l'écoute pas, ce ne sont que des balivernes."],
+["bambocher", "verbe", "Faire la fête, mener joyeuse vie.", "Ils ont bamboché jusqu'à l'aube."],
+["baragouin", "nom masculin", "Un langage incompréhensible.", "Je n'ai rien compris à son baragouin."],
+["barguigner", "verbe", "Hésiter, tergiverser ; surtout dans « sans barguigner ».", "Il a accepté sans barguigner."],
+["batifoler", "verbe", "S'amuser de façon légère, folâtrer.", "Les chiots batifolent dans l'herbe."],
+["béjaune", "nom masculin", "Un jeune homme naïf et sans expérience.", "Le vieux marin se moquait du béjaune."],
+["bégueule", "adjectif", "D'une pruderie excessive.", "Ne fais pas ta bégueule, c'est une simple blague."],
+["bévue", "nom féminin", "Une erreur grossière commise par inadvertance.", "Envoyer le mail à tout le monde fut une belle bévue."],
+["bigarré", "adjectif", "Fait de couleurs vives et variées.", "Une foule bigarrée envahit le marché."],
+["blandices", "nom féminin pluriel", "Des séductions douces et trompeuses.", "Il a résisté aux blandices de la gloire."],
+["bluette", "nom féminin", "Un petit ouvrage léger et sans prétention.", "Ce film est une bluette charmante."],
+["boniment", "nom masculin", "Un discours flatteur pour séduire ou vendre.", "Le vendeur nous a fait tout un boniment."],
+["borborygme", "nom masculin", "Le gargouillement du ventre.", "Un borborygme sonore a trahi sa faim."],
+["brocarder", "verbe", "Railler, se moquer de quelqu'un.", "Le chroniqueur brocarde les puissants."],
+["bucolique", "adjectif", "Qui évoque la vie paisible des champs.", "Une promenade bucolique au bord de l'eau."],
+["cabale", "nom féminin", "Une intrigue menée en secret contre quelqu'un.", "Une cabale s'est montée contre le directeur."],
+["cafouiller", "verbe", "Agir de façon confuse et désordonnée.", "L'orateur a cafouillé en début de discours."],
+["calembour", "nom masculin", "Un jeu de mots fondé sur des sons semblables.", "Son oncle ne résiste jamais à un calembour."],
+["calembredaine", "nom féminin", "Un propos extravagant, une sottise.", "Ce ne sont que des calembredaines."],
+["camaïeu", "nom masculin", "Une palette de nuances d'une même couleur.", "Le salon est décoré en camaïeu de gris."],
+["capharnaüm", "nom masculin", "Un lieu rempli d'objets en grand désordre.", "Son garage est un vrai capharnaüm."],
+["captieux", "adjectif", "Qui cherche à tromper sous des airs logiques.", "Méfie-toi de cet argument captieux."],
+["carabistouille", "nom féminin", "En Belgique, une baliverne, une sornette.", "Arrête de raconter des carabistouilles !"],
+["caracoler", "verbe", "Avancer en sautillant, gambader avec entrain.", "Le poulain caracolait dans le pré."],
+["caustique", "adjectif", "Mordant et moqueur.", "Son humour caustique ne plaît pas à tous."],
+["célérité", "nom féminin", "Une grande rapidité d'exécution.", "La commande a été livrée avec célérité."],
+["chamarré", "adjectif", "Orné de couleurs vives et d'ornements.", "Un costume chamarré de broderies d'or."],
+["charivari", "nom masculin", "Un vacarme assourdissant.", "Quel charivari dans la cour de récréation !"],
+["chatoyant", "adjectif", "Aux reflets changeants selon la lumière.", "Une étoffe de soie chatoyante."],
+["chicaner", "verbe", "Contester sur des détails, chercher querelle.", "Il chicane sur chaque ligne du contrat."],
+["chimère", "nom féminin", "Un projet irréalisable, une illusion.", "Vivre de sa musique n'est pas une chimère."],
+["cénacle", "nom masculin", "Un cercle restreint de personnes partageant les mêmes idées.", "Un petit cénacle de poètes se réunissait au café."],
+["circonlocution", "nom féminin", "Une manière détournée de dire les choses.", "Après bien des circonlocutions, il a avoué."],
+["clabauder", "verbe", "Médire bruyamment, crier contre quelqu'un.", "Les mauvaises langues clabaudent dans son dos."],
+["claquemurer", "verbe", "Enfermer étroitement ; se claquemurer, s'isoler chez soi.", "Il s'est claquemuré chez lui tout l'hiver."],
+["clinquant", "adjectif", "Qui brille beaucoup mais sans réelle valeur.", "Une décoration clinquante et tapageuse."],
+["cocasse", "adjectif", "D'une drôlerie inattendue.", "La situation était franchement cocasse."],
+["cogiter", "verbe", "Réfléchir, méditer (souvent avec humour).", "Laisse-moi cogiter un peu sur ta proposition."],
+["colifichet", "nom masculin", "Un petit ornement sans valeur.", "Elle rapporte toujours des colifichets de voyage."],
+["conciliabule", "nom masculin", "Une conversation à voix basse, un peu secrète.", "Les enfants tenaient conciliabule sous l'escalier."],
+["contrition", "nom féminin", "Un regret sincère d'avoir mal agi.", "Il a présenté ses excuses avec contrition."],
+["controuvé", "adjectif", "Inventé pour tromper, mensonger.", "L'article reposait sur des faits controuvés."],
+["courroux", "nom masculin", "Une vive colère (littéraire).", "Il craignait le courroux de son père."],
+["croquignolet", "adjectif", "Mignon, charmant, un peu amusant.", "Une petite maison croquignolette au bord du canal."],
+["cuistre", "nom masculin", "Un pédant qui étale son savoir.", "Seul un cuistre corrige les fautes des invités."],
+["coruscant", "adjectif", "Brillant, éclatant (littéraire).", "Un style coruscant, plein d'images."],
+["compulser", "verbe", "Consulter et feuilleter des documents pour y chercher quelque chose.", "Elle a compulsé les archives pendant des semaines."],
+["chaland", "nom masculin", "Un client, un acheteur ; aussi un bateau plat.", "Le marchand haranguait le chaland."],
+["badaud", "nom masculin", "Un passant curieux qui s'attarde à regarder.", "Une foule de badauds entourait le jongleur."],
+["bric-à-brac", "nom masculin", "Un amas d'objets hétéroclites.", "Le grenier est un bric-à-brac fascinant."],
+["ambages", "nom féminin pluriel", "Des détours de langage ; « sans ambages », franchement.", "Elle lui a dit sans ambages ce qu'elle pensait."],
+["à-propos", "nom masculin", "Le sens de dire ou faire ce qu'il faut au bon moment.", "Il a répondu avec beaucoup d'à-propos."],
+["acrostiche", "nom masculin", "Un poème dont les initiales des vers forment un mot.", "Elle a écrit un acrostiche sur le prénom de sa fille."],
+["déambuler", "verbe", "Marcher sans but précis, flâner.", "Nous avons déambulé dans les ruelles du vieux Rennes."],
+["débonnaire", "adjectif", "Bon et doux, parfois jusqu'à la faiblesse.", "Un grand chien débonnaire dormait devant la porte."],
+["décati", "adjectif", "Qui a perdu sa fraîcheur, sa jeunesse.", "Un vieux théâtre décati mais plein de charme."],
+["déconfiture", "nom féminin", "Un échec complet, une défaite humiliante.", "La déconfiture de l'équipe a surpris tout le monde."],
+["déliquescence", "nom féminin", "Un état de décadence, de décomposition.", "L'empire était en pleine déliquescence."],
+["démiurge", "nom masculin", "Un créateur tout-puissant, à l'origine d'une œuvre ou d'un monde.", "Le metteur en scène se prend pour un démiurge."],
+["dépenaillé", "adjectif", "Aux vêtements en lambeaux, négligé.", "Il est rentré dépenaillé de sa randonnée."],
+["dilettante", "nom", "Une personne qui s'occupe d'une activité en amateur, pour le plaisir.", "Il peint en dilettante le dimanche."],
+["diatribe", "nom féminin", "Une critique violente et souvent injurieuse.", "Sa diatribe contre la réforme a fait du bruit."],
+["dichotomie", "nom féminin", "Une division nette en deux éléments opposés.", "La dichotomie entre travail et loisir s'estompe."],
+["dégingandé", "adjectif", "Grand et à la démarche disloquée.", "Un adolescent dégingandé traversait la cour."],
+["dédale", "nom masculin", "Un labyrinthe ; un ensemble compliqué où l'on se perd.", "Le dédale des couloirs de l'hôpital."],
+["déréliction", "nom féminin", "Un sentiment profond d'abandon et de solitude.", "Le roman décrit la déréliction d'un homme seul."],
+["diaphane", "adjectif", "Qui laisse passer la lumière ; d'une pâleur délicate.", "Un voile diaphane flottait à la fenêtre."],
+["digression", "nom féminin", "Un développement qui s'écarte du sujet principal.", "Pardon pour cette digression, je reviens au sujet."],
+["dispendieux", "adjectif", "Qui coûte cher, qui entraîne de grandes dépenses.", "Un loisir dispendieux comme la voile."],
+["dulcinée", "nom féminin", "La femme aimée, dit sur un ton amusé.", "Il est parti rejoindre sa dulcinée."],
+["ébaubi", "adjectif", "Très étonné, interdit de surprise.", "Les enfants, ébaubis, regardaient le magicien."],
+["éberlué", "adjectif", "Stupéfait, frappé d'étonnement.", "Il est resté éberlué devant le résultat."],
+["écornifleur", "nom masculin", "Un pique-assiette qui vit aux dépens des autres.", "Cet écornifleur s'invite à chaque repas."],
+["édulcorer", "verbe", "Adoucir, atténuer ce qui pourrait choquer.", "La version télévisée a édulcoré le roman."],
+["élucubration", "nom féminin", "Une idée extravagante, une divagation.", "Personne ne croit à ses élucubrations."],
+["emberlificoter", "verbe", "Embrouiller, empêtrer ; tromper par des paroles.", "Il s'est emberlificoté dans ses explications."],
+["émoustiller", "verbe", "Mettre de bonne humeur, exciter la gaieté.", "La musique avait émoustillé les invités."],
+["empyrée", "nom masculin", "Le ciel le plus haut, séjour des dieux (poétique).", "Ses rêves montaient jusqu'à l'empyrée."],
+["encenser", "verbe", "Couvrir d'éloges, flatter.", "La critique a encensé son premier album."],
+["enchifrené", "adjectif", "Le nez bouché par un rhume.", "Je suis tout enchifrené depuis hier."],
+["engoncé", "adjectif", "Serré, à l'étroit dans ses vêtements.", "Engoncé dans son costume, il n'osait plus bouger."],
+["enjôler", "verbe", "Séduire par des paroles flatteuses.", "Il a enjôlé la vendeuse pour avoir une remise."],
+["entrechat", "nom masculin", "Un saut de danse où les pieds se croisent en l'air.", "La danseuse enchaînait les entrechats."],
+["épiphanie", "nom féminin", "Une révélation soudaine, une prise de conscience.", "Ce voyage a été une véritable épiphanie."],
+["équanimité", "nom féminin", "Une humeur égale en toute circonstance.", "Elle a accueilli la nouvelle avec équanimité."],
+["ergoter", "verbe", "Discuter sur des détails, chicaner.", "On ne va pas ergoter pour deux euros."],
+["érubescent", "adjectif", "Qui devient rouge, qui rougit.", "Le visage érubescent, il bafouilla un merci."],
+["escogriffe", "nom masculin", "Un homme grand et mal bâti.", "Un grand escogriffe nous a ouvert la porte."],
+["estourbir", "verbe", "Assommer (familier).", "Le choc l'a à moitié estourbi."],
+["étriqué", "adjectif", "Trop étroit ; au figuré, mesquin, borné.", "Une vision étriquée du problème."],
+["euphonie", "nom féminin", "Une suite de sons agréable à l'oreille.", "On ajoute un « t » dans « a-t-il » par euphonie."],
+["facétie", "nom féminin", "Une plaisanterie, une farce.", "Ses facéties amusent toute la classe."],
+["faquin", "nom masculin", "Un homme méprisable et impertinent (vieilli).", "Sortez d'ici, faquin !"],
+["fadaise", "nom féminin", "Une niaiserie, une chose insignifiante.", "Ce feuilleton n'est qu'une suite de fadaises."],
+["fallacieux", "adjectif", "Trompeur, destiné à induire en erreur.", "Sous un prétexte fallacieux, il a filé."],
+["faribole", "nom féminin", "Un propos frivole et sans intérêt.", "Assez de fariboles, au travail !"],
+["félon", "nom masculin", "Un traître à sa parole ou à son seigneur.", "Le félon a livré la ville à l'ennemi."],
+["fieffé", "adjectif", "Qui possède un défaut au plus haut point.", "C'est un fieffé menteur."],
+["filandreux", "adjectif", "Long, embrouillé et difficile à suivre.", "Un exposé filandreux qui a endormi la salle."],
+["flapi", "adjectif", "Épuisé, très fatigué.", "Après le déménagement, on était flapis."],
+["foisonner", "verbe", "Abonder, se multiplier.", "Les idées foisonnent dans ce carnet."],
+["fredaine", "nom féminin", "Un petit écart de conduite sans gravité.", "Il nous a raconté les fredaines de sa jeunesse."],
+["frasque", "nom féminin", "Un écart de conduite, une extravagance.", "Les frasques du chanteur font la une."],
+["fringant", "adjectif", "Plein d'allure et de vivacité.", "Un fringant septuagénaire mène la danse."],
+["fumisterie", "nom féminin", "Une chose qui manque de sérieux, une supercherie.", "Ce régime miracle est une fumisterie."],
+["gabegie", "nom féminin", "Un gaspillage dû à une mauvaise gestion.", "Imprimer chaque mail, quelle gabegie !"],
+["galéjade", "nom féminin", "En Provence, une histoire inventée pour plaisanter.", "Il adore raconter des galéjades."],
+["gargantuesque", "adjectif", "D'un appétit ou d'une quantité énorme.", "Un petit-déjeuner gargantuesque."],
+["gausser", "verbe", "Se gausser : se moquer ouvertement.", "Ils se gaussaient de son accent."],
+["gémonies", "nom féminin pluriel", "Vouer aux gémonies : accabler publiquement de mépris.", "Hier adulé, il est aujourd'hui voué aux gémonies."],
+["godiche", "adjectif", "Maladroit et un peu niais.", "Il se sentait godiche dans son nouveau costume."],
+["goguenard", "adjectif", "Moqueur, narquois.", "Il nous observait d'un air goguenard."],
+["gouailleur", "adjectif", "Moqueur et familier, avec une verve populaire.", "Une marchande gouailleuse vantait ses fraises."],
+["grabuge", "nom masculin", "Une dispute bruyante, du désordre.", "Il va y avoir du grabuge à la réunion."],
+["grandiloquent", "adjectif", "Pompeux, emphatique dans son expression.", "Un discours grandiloquent et creux."],
+["gringalet", "nom masculin", "Un homme petit et chétif.", "Ce gringalet soulève pourtant des sacs de 50 kilos."],
+["grommeler", "verbe", "Murmurer entre ses dents en signe de mécontentement.", "Il grommelait en lavant la vaisselle."],
+["guilleret", "adjectif", "Vif et joyeux.", "Elle est arrivée toute guillerette."],
+["hâbleur", "nom masculin", "Un vantard qui exagère ses exploits.", "Ce hâbleur prétend avoir traversé la Manche à la nage."],
+["harangue", "nom féminin", "Un discours solennel adressé à une foule.", "Le capitaine a lancé une harangue à ses joueurs."],
+["hébété", "adjectif", "Comme abruti, privé de réaction.", "Il est sorti du cinéma, hébété."],
+["hétéroclite", "adjectif", "Composé d'éléments très divers.", "Une collection hétéroclite de vieux objets."],
+["hiatus", "nom masculin", "Une interruption, un décalage entre deux choses.", "Il y a un hiatus entre ses paroles et ses actes."],
+["homérique", "adjectif", "Épique, démesuré ; un rire homérique est un fou rire.", "Sa chute a provoqué un rire homérique."],
+["hydre", "nom féminin", "Un mal qui renaît sans cesse malgré les efforts.", "L'hydre de la paperasse renaît chaque année."],
+["hyperbole", "nom féminin", "Une exagération volontaire pour frapper l'esprit.", "« Je meurs de faim » est une hyperbole."],
+["iconoclaste", "adjectif", "Qui s'attaque aux traditions et aux idées reçues.", "Un humoriste iconoclaste."],
+["idoine", "adjectif", "Qui convient parfaitement, approprié.", "Il a trouvé le mot idoine."],
+["ignominie", "nom féminin", "Un déshonneur extrême, une action infâme.", "Le procès a révélé toute l'ignominie de l'affaire."],
+["impavide", "adjectif", "Qui ne montre aucune peur.", "Impavide, elle fit face à la foule."],
+["impécunieux", "adjectif", "Qui manque d'argent.", "Un étudiant impécunieux mais heureux."],
+["impénitent", "adjectif", "Qui persiste dans une habitude, incorrigible.", "C'est un bavard impénitent."],
+["inanité", "nom féminin", "Le caractère vain, inutile de quelque chose.", "Il a compris l'inanité de ses efforts."],
+["incartade", "nom féminin", "Un léger écart de conduite.", "À la moindre incartade, il est puni."],
+["ingambe", "adjectif", "Alerte, qui marche avec aisance, surtout en parlant d'une personne âgée.", "À 90 ans, elle est encore ingambe."],
+["inopiné", "adjectif", "Qui arrive sans qu'on s'y attende.", "Une visite inopinée du directeur."],
+["interlope", "adjectif", "Suspect, d'une honnêteté douteuse.", "Un bar interlope du port."],
+["invétéré", "adjectif", "Enraciné par une longue habitude.", "Un fumeur invétéré."],
+["irascible", "adjectif", "Qui se met facilement en colère.", "Un patron irascible."],
+["irrévérencieux", "adjectif", "Qui manque de respect, insolent.", "Une caricature irrévérencieuse."],
+["jaboter", "verbe", "Bavarder sans fin (familier).", "Elles ont jaboté tout l'après-midi."],
+["jérémiade", "nom féminin", "Une plainte répétée et lassante.", "Assez de jérémiades, il faut agir."],
+["jobard", "adjectif", "Naïf, facile à duper.", "Il faut être bien jobard pour y croire."],
+["jouvence", "nom féminin", "La jeunesse ; une fontaine de jouvence redonne de la vigueur.", "Ces vacances ont été une cure de jouvence."],
+["jubilatoire", "adjectif", "Qui provoque une joie intense.", "Une comédie jubilatoire."],
+["kyrielle", "nom féminin", "Une longue suite de choses ou de personnes.", "Une kyrielle de cousins est arrivée."],
+["labile", "adjectif", "Instable, qui change facilement.", "Une humeur labile."],
+["laconique", "adjectif", "Qui s'exprime en très peu de mots.", "Sa réponse fut laconique : « Non. »"],
+["lanterner", "verbe", "Perdre son temps ; faire attendre quelqu'un.", "Ne nous fais pas lanterner plus longtemps."],
+["lazzi", "nom masculin", "Une plaisanterie moqueuse lancée à quelqu'un.", "Il est reparti sous les lazzi du public."],
+["liesse", "nom féminin", "Une joie collective et débordante.", "La ville était en liesse après la victoire."],
+["linotte", "nom féminin", "Un petit oiseau ; une tête de linotte est une personne étourdie.", "Tête de linotte, tu as encore oublié tes clés !"],
+["litote", "nom féminin", "Une façon de dire moins pour faire entendre plus.", "« Ce n'est pas mauvais » est une litote."],
+["loquace", "adjectif", "Qui parle volontiers et beaucoup.", "Il est peu loquace le matin."],
+["louvoyer", "verbe", "Prendre des détours pour éviter une difficulté.", "Il louvoie pour ne pas répondre."],
+["lubie", "nom féminin", "Un caprice soudain et bizarre.", "Sa dernière lubie : élever des escargots."],
+["luxuriant", "adjectif", "Qui pousse avec abondance.", "Une végétation luxuriante."],
+["madré", "adjectif", "Rusé, habile à se tirer d'affaire.", "Un vieux paysan madré qui ne se laisse pas avoir."],
+["magnanime", "adjectif", "Généreux et indulgent envers les autres.", "Le vainqueur s'est montré magnanime."],
+["malandrin", "nom masculin", "Un brigand, un vagabond malhonnête.", "Des malandrins rôdaient sur la route."],
+["malotru", "nom masculin", "Une personne grossière et mal élevée.", "Ce malotru ne m'a même pas tenu la porte."],
+["mamours", "nom masculin pluriel", "Des démonstrations de tendresse, des câlineries.", "Le chien fait des mamours à tout le monde."],
+["manigance", "nom féminin", "Une petite manœuvre secrète.", "Qu'est-ce que c'est que ces manigances ?"],
+["marasme", "nom masculin", "Un ralentissement de l'activité ; un état d'abattement.", "Le marasme économique touche la région."],
+["margoulin", "nom masculin", "Un commerçant peu scrupuleux.", "Un margoulin lui a vendu une voiture sans freins."],
+["matamore", "nom masculin", "Un faux brave, un fanfaron.", "Il joue les matamores mais fuit au moindre bruit."],
+["méandre", "nom masculin", "Une sinuosité d'un cours d'eau ; un détour compliqué.", "Les méandres de la Vilaine."],
+["mélomane", "nom", "Une personne passionnée de musique.", "Ce disquaire est un mélomane averti."],
+["mercantile", "adjectif", "Animé uniquement par l'appât du gain.", "Un esprit mercantile."],
+["mièvre", "adjectif", "D'une douceur fade et affectée.", "Une chanson mièvre qui reste en tête."],
+["mignardise", "nom féminin", "Une grâce affectée ; aussi un petit gâteau servi avec le café.", "Le café est arrivé avec quelques mignardises."],
+["minauder", "verbe", "Prendre des manières affectées pour plaire.", "Arrête de minauder et dis ce que tu veux."],
+["mirliton", "nom masculin", "Un petit instrument à membrane ; des vers de mirliton sont de mauvais vers.", "Il nous a récité des vers de mirliton."],
+["mitonner", "verbe", "Faire cuire longuement à feu doux ; préparer avec soin.", "Elle mitonne un pot-au-feu depuis ce matin."],
+["morigéner", "verbe", "Réprimander, sermonner.", "Sa mère l'a morigéné pour son retard."],
+["mordicus", "adverbe", "Avec obstination, sans en démordre.", "Il soutient mordicus qu'il a raison."],
+["moult", "adverbe", "Beaucoup, en grand nombre (ton plaisant).", "Après moult hésitations, il a accepté."],
+["munificence", "nom féminin", "Une générosité grandiose.", "La munificence du mécène a sauvé le théâtre."],
+["musarder", "verbe", "Flâner en perdant son temps.", "Il a musardé en rentrant de l'école."],
+["mutin", "adjectif", "Espiègle, malicieux.", "Un sourire mutin."],
+["narquois", "adjectif", "Moqueur et malicieux.", "Il me regardait d'un œil narquois."],
+["népotisme", "nom masculin", "Le fait de favoriser ses proches pour des postes.", "On l'accuse de népotisme."],
+["nimbé", "adjectif", "Entouré d'un halo lumineux.", "Le clocher nimbé de brume."],
+["noctambule", "nom", "Une personne qui aime sortir la nuit.", "Les noctambules se retrouvent place Sainte-Anne."],
+["obnubiler", "verbe", "Obséder au point d'empêcher de penser à autre chose.", "Il est obnubilé par son examen."],
+["obtempérer", "verbe", "Obéir à un ordre.", "Le conducteur a refusé d'obtempérer."],
+["obvier", "verbe", "Obvier à : prendre des mesures pour prévenir un mal.", "Pour obvier à ce problème, on a changé de méthode."],
+["occire", "verbe", "Tuer (vieilli, souvent plaisant).", "Le chevalier jura d'occire le dragon."],
+["odyssée", "nom féminin", "Un long voyage plein d'aventures.", "Rentrer de Brest en grève fut une odyssée."],
+["oisiveté", "nom féminin", "L'état de celui qui ne fait rien.", "L'oisiveté des vacances lui pèse vite."],
+["oiseux", "adjectif", "Inutile, sans intérêt.", "Une discussion oiseuse."],
+["olibrius", "nom masculin", "Un individu bizarre, extravagant.", "Quel est cet olibrius qui chante dans le bus ?"],
+["onirique", "adjectif", "Qui évoque le rêve.", "Un film aux images oniriques."],
+["opiniâtre", "adjectif", "Obstiné, tenace.", "Un travail opiniâtre a fini par payer."],
+["opprobre", "nom masculin", "Une honte publique, un déshonneur.", "Il a jeté l'opprobre sur sa famille."],
+["orée", "nom féminin", "La bordure, la lisière d'un bois.", "Une cabane à l'orée de la forêt."],
+["oripeaux", "nom masculin pluriel", "Des vêtements voyants mais usés.", "Le clown était vêtu d'oripeaux colorés."],
+["outrecuidance", "nom féminin", "Une confiance en soi impertinente.", "Il a eu l'outrecuidance de critiquer son hôte."],
+["ouvragé", "adjectif", "Travaillé avec finesse et minutie.", "Un balcon en fer forgé ouvragé."],
+["palabrer", "verbe", "Discuter longuement et sans fin.", "Ils ont palabré toute la soirée."],
+["palinodie", "nom féminin", "Un brusque changement d'opinion.", "Les palinodies du gouvernement lassent les électeurs."],
+["panégyrique", "nom masculin", "Un éloge enthousiaste.", "Le discours tourna au panégyrique."],
+["pantois", "adjectif", "Stupéfait, à court de mots.", "La réponse l'a laissé pantois."],
+["parcimonie", "nom féminin", "Une extrême économie.", "Il distribue les compliments avec parcimonie."],
+["pataquès", "nom masculin", "Une faute de liaison ; par extension, un gros cafouillage.", "L'organisation du mariage a tourné au pataquès."],
+["patelin", "adjectif", "Doucereux et hypocrite ; comme nom, un petit village.", "Il a pris un ton patelin pour demander un service."],
+["pâmer", "verbe", "Se pâmer : s'extasier, défaillir d'admiration.", "Le public se pâmait devant le ténor."],
+["pécore", "nom féminin", "Une femme sotte et prétentieuse (péjoratif, vieilli).", "Molière se moque des pécores dans ses comédies."],
+["pédant", "adjectif", "Qui étale son savoir avec prétention.", "Un ton pédant et professoral."],
+["pénates", "nom masculin pluriel", "Son foyer, sa maison ; « regagner ses pénates ».", "Après un mois de voyage, il a regagné ses pénates."],
+["pendable", "adjectif", "Un tour pendable : une farce méchante.", "Ils lui ont joué un tour pendable."],
+["péremptoire", "adjectif", "Tranchant, qui n'admet pas de réplique.", "Elle a répondu d'un ton péremptoire."],
+["pérenne", "adjectif", "Qui dure longtemps, durable.", "Un financement pérenne pour l'association."],
+["péricliter", "verbe", "Décliner, aller vers la ruine.", "Le commerce a périclité après la fermeture de l'usine."],
+["péronnelle", "nom féminin", "Une jeune femme sotte et bavarde (péjoratif, vieilli).", "Le barbon traitait la servante de péronnelle."],
+["pétulant", "adjectif", "Plein de vivacité, impétueux.", "Une jeune chienne pétulante."],
+["picaresque", "adjectif", "Qui raconte les aventures d'un héros vagabond et rusé.", "Un roman picaresque à travers l'Espagne."],
+["pinailler", "verbe", "Discuter sur des détails insignifiants.", "On ne va pas pinailler sur une virgule."],
+["plantureux", "adjectif", "Copieux, abondant.", "Un repas plantureux."],
+["pléthore", "nom féminin", "Une quantité excessive.", "Une pléthore de candidats pour un seul poste."],
+["poltron", "adjectif", "Peureux, sans courage.", "Le héros n'était qu'un poltron."],
+["potache", "nom masculin", "Un collégien, un lycéen ; un humour potache est un humour d'écolier.", "Une blague de potache."],
+["potron-minet", "nom masculin", "Dès potron-minet : dès l'aube.", "Le boulanger est debout dès potron-minet."],
+["prestidigitateur", "nom masculin", "Un illusionniste habile de ses mains.", "Le prestidigitateur fit disparaître la montre."],
+["primesautier", "adjectif", "Spontané, qui agit au premier mouvement.", "Un caractère primesautier et attachant."],
+["prodigalité", "nom féminin", "Une tendance à dépenser sans compter.", "Sa prodigalité l'a mené à la ruine."],
+["prolixe", "adjectif", "Trop long, bavard.", "Un auteur prolixe."],
+["prosaïque", "adjectif", "Banal, terre-à-terre.", "Revenons à des questions plus prosaïques : qui fait les courses ?"],
+["pugnace", "adjectif", "Combatif, qui ne renonce pas.", "Une avocate pugnace."],
+["pyrrhique", "adjectif", "Une victoire à la Pyrrhus, si coûteuse qu'elle ressemble à une défaite.", "Ils ont gagné le procès, mais c'est une victoire pyrrhique."],
+["pimpant", "adjectif", "Élégant, frais et vif.", "Une petite maison pimpante fraîchement repeinte."],
+["pantouflard", "adjectif", "Qui aime rester chez soi.", "Il est devenu pantouflard avec l'âge."],
+["pied-de-nez", "nom masculin", "Un geste de moquerie ; un défi narquois.", "Son succès est un pied-de-nez à ceux qui doutaient."],
+["parcheminé", "adjectif", "Sec et ridé comme du parchemin.", "Des mains parcheminées."],
+["moucharabieh", "nom masculin", "Un treillage de bois ouvragé placé devant une fenêtre.", "La lumière filtrait à travers le moucharabieh."],
+["oxymore", "nom masculin", "L'alliance de deux mots contradictoires.", "« Une obscure clarté » est un oxymore."],
+["onomatopée", "nom féminin", "Un mot qui imite un son.", "« Plouf » est une onomatopée."],
+["passe-droit", "nom masculin", "Une faveur accordée contre la règle.", "Il a obtenu son poste grâce à un passe-droit."],
+["mitan", "nom masculin", "Le milieu, le centre (vieilli ou régional).", "Il s'est arrêté au mitan du chemin."],
+["quidam", "nom masculin", "Une personne quelconque, dont on ignore le nom.", "Un quidam m'a demandé l'heure."],
+["quintessence", "nom féminin", "Ce qu'il y a de plus pur, de plus essentiel.", "Ce plat est la quintessence de la cuisine bretonne."],
+["quiproquo", "nom masculin", "Une méprise qui fait prendre une chose ou une personne pour une autre.", "La pièce repose sur un quiproquo."],
+["rabâcher", "verbe", "Répéter sans cesse la même chose.", "Il rabâche toujours les mêmes souvenirs."],
+["rabat-joie", "nom", "Une personne qui gâche la joie des autres.", "Ne fais pas ton rabat-joie !"],
+["raffut", "nom masculin", "Un grand bruit, du tapage.", "Les voisins font un raffut de tous les diables."],
+["ragot", "nom masculin", "Un bavardage malveillant, un commérage.", "Ne crois pas tous les ragots du quartier."],
+["ramage", "nom masculin", "Le chant des oiseaux dans les arbres.", "Le ramage des merles au lever du jour."],
+["rapiécer", "verbe", "Réparer en cousant une pièce de tissu.", "Elle a rapiécé le genou du jean."],
+["rasibus", "adverbe", "Tout près, au ras (familier).", "La balle est passée rasibus."],
+["ravauder", "verbe", "Raccommoder à l'aiguille.", "Le soir, il ravaudait ses chaussettes."],
+["rebattu", "adjectif", "Répété si souvent qu'il en est devenu banal.", "Un sujet rebattu."],
+["récalcitrant", "adjectif", "Qui résiste avec entêtement.", "Un enfant récalcitrant à l'heure du bain."],
+["regimber", "verbe", "Résister, refuser d'obéir.", "Il a regimbé devant cette nouvelle tâche."],
+["reliquat", "nom masculin", "Ce qui reste d'une somme ou d'une quantité.", "Le reliquat du budget servira l'an prochain."],
+["réminiscence", "nom féminin", "Un souvenir vague qui revient à l'esprit.", "Une réminiscence d'enfance l'a fait sourire."],
+["remugle", "nom masculin", "Une odeur de renfermé.", "Un remugle de cave flottait dans l'escalier."],
+["rengaine", "nom féminin", "Une chanson ou un propos répété jusqu'à lasser.", "C'est toujours la même rengaine."],
+["renâcler", "verbe", "Montrer de la mauvaise volonté.", "Il renâcle à faire ses devoirs."],
+["résipiscence", "nom féminin", "Venir à résipiscence : reconnaître sa faute et s'amender.", "Après bien des disputes, il est venu à résipiscence."],
+["ribambelle", "nom féminin", "Une longue suite, une grande quantité.", "Une ribambelle d'enfants courait derrière le clown."],
+["ripaille", "nom féminin", "Un repas copieux et joyeux ; faire ripaille.", "Ils ont fait ripaille jusqu'à minuit."],
+["rocambolesque", "adjectif", "Plein de péripéties invraisemblables.", "Une histoire rocambolesque."],
+["rogue", "adjectif", "Arrogant et rude.", "Il a répondu d'un ton rogue."],
+["roublard", "adjectif", "Rusé, habile à tromper (familier).", "Un vendeur roublard."],
+["rouspéter", "verbe", "Protester, râler (familier).", "Il rouspète dès qu'il pleut."],
+["rubicond", "adjectif", "Rouge, en parlant du visage.", "Un cuisinier au visage rubicond."],
+["rutilant", "adjectif", "D'un éclat brillant.", "Une voiture rutilante sortie du garage."],
+["sabir", "nom masculin", "Un jargon mêlé de plusieurs langues, difficile à comprendre.", "Un sabir d'anglais et de jargon technique."],
+["sacripant", "nom masculin", "Un vaurien, un chenapan.", "Petit sacripant, rends-moi mon stylo !"],
+["sagace", "adjectif", "Qui a l'esprit fin et pénétrant.", "Une observatrice sagace."],
+["salmigondis", "nom masculin", "Un mélange confus de choses disparates.", "Son discours était un salmigondis d'idées."],
+["saltimbanque", "nom", "Un artiste de rue, acrobate ou bateleur.", "Les saltimbanques ont monté leur chapiteau."],
+["satiété", "nom féminin", "L'état où l'on est rassasié ; à satiété, jusqu'à l'excès.", "Il répète cette histoire à satiété."],
+["sémillant", "adjectif", "D'une vivacité gaie et séduisante.", "Une sémillante octogénaire."],
+["sempiternel", "adjectif", "Qui se répète sans fin, lassant.", "Ses sempiternelles plaintes."],
+["sinécure", "nom féminin", "Un emploi bien payé qui demande peu d'effort ; « ce n'est pas une sinécure ».", "Organiser ce festival, ce n'est pas une sinécure."],
+["sirupeux", "adjectif", "Épais comme un sirop ; au figuré, d'une douceur écœurante.", "Une ballade sirupeuse."],
+["soliloque", "nom masculin", "Un discours que l'on se tient à soi-même.", "Il s'est lancé dans un long soliloque."],
+["sophisme", "nom masculin", "Un raisonnement faux qui a l'apparence de la logique.", "Ce n'est qu'un sophisme habile."],
+["sornette", "nom féminin", "Un propos frivole et sans fondement.", "Des sornettes pour endormir les enfants."],
+["soupirail", "nom masculin", "Une petite ouverture qui éclaire et aère une cave.", "Le chat est entré par le soupirail."],
+["spécieux", "adjectif", "Qui n'a que l'apparence de la vérité.", "Un argument spécieux."],
+["spleen", "nom masculin", "Une mélancolie sans cause précise.", "Le spleen des soirs de novembre."],
+["subreptice", "adjectif", "Qui se fait en cachette, furtivement.", "Un regard subreptice vers sa montre."],
+["superfétatoire", "adjectif", "Qui s'ajoute inutilement.", "Cette précision est superfétatoire."],
+["susurrer", "verbe", "Murmurer doucement.", "Elle lui susurra un secret à l'oreille."],
+["sybarite", "nom", "Une personne qui recherche les plaisirs raffinés.", "En vrai sybarite, il ne voyage qu'en première."],
+["tarabiscoté", "adjectif", "Trop orné ; compliqué à l'excès.", "Une explication tarabiscotée."],
+["tarabuster", "verbe", "Harceler, tracasser.", "Cette question me tarabuste depuis hier."],
+["tartufe", "nom masculin", "Un hypocrite qui affiche une vertu de façade.", "Ce tartufe donne des leçons de morale."],
+["tatillon", "adjectif", "Exagérément minutieux.", "Un contrôleur tatillon."],
+["ténébreux", "adjectif", "Sombre, mystérieux.", "Un beau ténébreux."],
+["thaumaturge", "nom masculin", "Une personne qui fait des miracles.", "On le présentait comme un thaumaturge."],
+["tintamarre", "nom masculin", "Un grand bruit discordant.", "Le tintamarre des casseroles."],
+["tohu-bohu", "nom masculin", "Un désordre bruyant, une confusion.", "Le tohu-bohu de la rentrée."],
+["torpeur", "nom féminin", "Un engourdissement du corps et de l'esprit.", "La torpeur d'un après-midi d'été."],
+["tournemain", "nom masculin", "En un tournemain : très rapidement.", "Elle a réparé le vélo en un tournemain."],
+["tracasserie", "nom féminin", "Un ennui mesquin, une difficulté inutile.", "Les tracasseries administratives."],
+["truculent", "adjectif", "Haut en couleur, d'un pittoresque savoureux.", "Un personnage truculent."],
+["turlupiner", "verbe", "Tracasser, préoccuper (familier).", "Cette histoire me turlupine."],
+["urbanité", "nom féminin", "Une politesse raffinée.", "Il nous a accueillis avec urbanité."],
+["vadrouille", "nom féminin", "Une promenade sans but précis (familier).", "Ils sont partis en vadrouille."],
+["vaticiner", "verbe", "Prophétiser ; faire des prédictions grandiloquentes.", "Il vaticine sur l'avenir du monde."],
+["vaurien", "nom masculin", "Un garnement, un bon à rien.", "Ce petit vaurien a volé une pomme."],
+["vénal", "adjectif", "Qui se laisse acheter, prêt à tout pour l'argent.", "Un juge vénal."],
+["véhément", "adjectif", "Plein d'ardeur et de violence dans l'expression.", "Une protestation véhémente."],
+["verbiage", "nom masculin", "Un flot de mots vides de sens.", "Beaucoup de verbiage pour rien."],
+["vermoulu", "adjectif", "Rongé par les vers, en parlant du bois.", "Une vieille poutre vermoulue."],
+["vilipender", "verbe", "Dénoncer avec mépris.", "La presse l'a vilipendé."],
+["virevolter", "verbe", "Tourner rapidement sur soi-même.", "Les feuilles virevoltent dans le vent."],
+["vitupérer", "verbe", "Protester violemment, blâmer.", "Il vitupère contre la circulation."],
+["volubile", "adjectif", "Qui parle beaucoup et vite.", "Une guide volubile."],
+["vrombir", "verbe", "Produire un bourdonnement sourd et puissant.", "Le moteur vrombit au démarrage."],
+["zélateur", "nom masculin", "Un partisan zélé d'une cause.", "Un zélateur du vélo en ville."],
+["zizanie", "nom féminin", "La discorde ; semer la zizanie.", "Il a semé la zizanie dans l'équipe."],
+["zigoto", "nom masculin", "Un individu un peu bizarre (familier).", "Qui est ce zigoto en pyjama ?"],
+["zéphyr", "nom masculin", "Un vent doux et léger.", "Un zéphyr agitait les rideaux."],
+["flibustier", "nom masculin", "Un pirate ; par extension, un aventurier sans scrupules.", "Les flibustiers écumaient les Antilles."],
+["estomaqué", "adjectif", "Stupéfait, suffoqué de surprise (familier).", "J'en suis resté estomaqué."],
+["goguette", "nom féminin", "Être en goguette : être de joyeuse humeur, faire la fête.", "Une bande d'amis en goguette."],
+["vaudeville", "nom masculin", "Une comédie légère pleine de rebondissements ; une situation qui y ressemble.", "Leur histoire tourne au vaudeville."],
+["solipsisme", "nom masculin", "Une attitude de celui qui ne s'intéresse qu'à lui-même.", "Le solipsisme de certains réseaux sociaux."],
+["tintinnabuler", "verbe", "Produire un son de clochette.", "Les grelots tintinnabulaient au cou des chèvres."],
+["trublion", "nom masculin", "Un fauteur de troubles, un agitateur.", "Ce trublion perturbe chaque conseil municipal."],
+["ubiquité", "nom féminin", "Le don d'être en plusieurs endroits à la fois.", "Je n'ai pas le don d'ubiquité !"],
+["vergé", "adjectif", "Se dit d'un papier qui laisse voir de fines lignes en transparence.", "Une lettre écrite sur papier vergé."],
+["zozoter", "verbe", "Prononcer les « j » et les « ch » comme des « z ».", "Le petit zozote un peu en lisant."],
+["rasade", "nom féminin", "La quantité de boisson qui remplit un verre.", "Il s'est servi une bonne rasade de cidre."],
+["ritournelle", "nom féminin", "Un air court qui se répète ; un refrain familier.", "La ritournelle du marchand de glaces."],
+["rossignol", "nom masculin", "Un oiseau chanteur ; aussi une marchandise invendable.", "Ce vieux stock, ce sont des rossignols."],
+["saperlipopette", "interjection", "Un juron plaisant pour marquer la surprise.", "Saperlipopette, j'ai oublié le pain !"],
+["sapristi", "interjection", "Un juron léger marquant l'étonnement ou l'agacement.", "Sapristi, il est déjà midi !"]
+];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dayIndex=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+// mélange fixe pour que l'ordre ne suive pas la liste
+const order=W.map((_,i)=>i);let s=20261206;
+for(let i=order.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=s%(i+1);[order[i],order[j]]=[order[j],order[i]]}
+const MON0=4; // le 5 janvier 1970 était un lundi
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const info=d=>{const m=dayIndex(d)-MON0,wk=Math.floor(m/7),dow=m-wk*7;return{wk,dow,we:dow>4}};
+const wordAt=i=>W[order[((i%W.length)+W.length)%W.length]];
+// un mot par jour ouvré : lundi à vendredi
+const wordFor=d=>{const {wk,dow}=info(d);return wordAt(wk*5+Math.min(dow,4))};
+const weekWords=d=>{const {wk}=info(d);return [0,1,2,3,4].map(i=>wordAt(wk*5+i))};
+const mondayOf=d=>addDays(d,-info(d).dow);
+const norm=d=>{const i=info(d);return i.we?addDays(d,5-i.dow):d}; // samedi et dimanche = même récap
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+let cur=norm(today());
+let favs=[];try{favs=JSON.parse(localStorage.getItem("mdj-favs")||"[]")}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem("mdj-favs",JSON.stringify(favs))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// bord déchiré : un contour irrégulier différent pour chaque jour et chaque morceau
+function tear(el,seed){
+  let r=seed*9301+49297;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  const n=26,pts=[];
+  for(let i=0;i<=n;i++)pts.push(`${(i/n*100).toFixed(1)}% ${(rnd()*9+(i%2?4:0)).toFixed(1)}px`);
+  pts.push(`calc(100% - ${(rnd()*3).toFixed(1)}px) 50%`);
+  for(let i=n;i>=0;i--)pts.push(`${(i/n*100).toFixed(1)}% calc(100% - ${(rnd()*11+(i%2?5:0)).toFixed(1)}px)`);
+  pts.push(`${(rnd()*3).toFixed(1)}px 50%`);
+  el.style.clipPath=`polygon(${pts.join(",")})`;
+}
+const tearAll=seed=>document.querySelectorAll("[data-tear]").forEach((el,i)=>tear(el,seed+i*37));
+const fmtLong=d=>d.toLocaleDateString("fr-FR",{weekday:"long"})+"\n"+d.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+const fmtShort=d=>d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+const fmtDM=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const stepFrom=(d,n)=>norm(addDays(d,n*(n>0&&info(d).we?2:1)));
+function render(anim){
+  const I=info(cur);
+  $("dayView").hidden=I.we;$("weekView").hidden=!I.we;$("fav").hidden=I.we;
+  $("copy").textContent=I.we?"Copier les 5 mots":"Copier";
+  if(!I.we){
+    const [w,n,def,ex]=wordFor(cur);
+    $("dNum").textContent=cur.getDate();$("dTxt").textContent=fmtLong(cur);
+    $("nat").textContent=n;$("word").textContent=w;$("def").textContent=def;$("ex").textContent="« "+ex+" »";
+    const f=favs.includes(w);$("fav").setAttribute("aria-pressed",f);$("fav").textContent=(f?"★":"☆")+" Favori";
+  }else{
+    const mon=mondayOf(cur);
+    $("wkTxt").textContent="du "+fmtDM(mon)+"\nau "+fmtDM(addDays(mon,4));
+    $("wkList").innerHTML=weekWords(cur).map((e,i)=>`<li><button class="wkItem" data-i="${i}"><span class="dd">${esc(addDays(mon,i).toLocaleDateString("fr-FR",{weekday:"short"}))}</span><b>${esc(e[0])}</b><span class="df">${esc(e[2])}</span></button></li>`).join("");
+  }
+  $("next").disabled=key(stepFrom(cur,1))>key(today());
+  $("today").disabled=key(cur)===key(norm(today()));
+  // petits formats : toujours le jour réel
+  const t=today();
+  $("sqDate").textContent=$("wDate").textContent=fmtShort(t);
+  if(info(t).we){
+    const ww=weekWords(t).map(e=>e[0]);
+    $("sqNat").textContent="récap";$("sqWord").innerHTML=ww.map(esc).join("<br>");$("sqWord").classList.add("wkmode");
+    $("wWord").textContent="La semaine";$("wDef").textContent=ww.join(" · ");
+  }else{
+    const [tw,tn,td]=wordFor(t);
+    $("sqNat").textContent=tn;$("sqWord").textContent=tw;$("sqWord").classList.remove("wkmode");
+    $("wWord").textContent=tw;$("wDef").textContent=td;
+  }
+  $("favList").innerHTML=favs.length?favs.map(fw=>{const e=W.find(x=>x[0]===fw);return e?`<li class="torn"><div data-tear><b>${esc(e[0])}</b><span>${esc(e[2])}</span></div></li>`:""}).join(""):`<li class="empty">Aucun favori pour l'instant : touche ☆ sur un mot qui te plaît.</li>`;
+  tearAll(dayIndex(cur));
+  if(anim){const c=$("wrap");c.classList.remove("enter");void c.offsetWidth;c.classList.add("enter")}
+  $("msg").textContent="";
+}
+const go=n=>{const d=stepFrom(cur,n);if(key(d)>key(today()))return;cur=d;render(true)};
+$("prev").addEventListener("click",()=>go(-1));
+$("next").addEventListener("click",()=>go(1));
+$("today").addEventListener("click",()=>{cur=norm(today());render(true)});
+$("wkList").addEventListener("click",e=>{const b=e.target.closest(".wkItem");if(!b)return;cur=addDays(mondayOf(cur),+b.dataset.i);render(true)});
+$("fav").addEventListener("click",()=>{const w=wordFor(cur)[0];favs=favs.includes(w)?favs.filter(x=>x!==w):[w,...favs];saveFavs();render(false)});
+$("copy").addEventListener("click",async()=>{
+  const txt=info(cur).we?weekWords(cur).map(([w,n,d])=>`${w.toUpperCase()} (${n}) : ${d}`).join("\n"):(([w,n,d,e])=>`${w.toUpperCase()} (${n}) : ${d}\n« ${e} »`)(wordFor(cur));
+  try{await navigator.clipboard.writeText(txt);$("msg").textContent="Copié."}catch(err){$("msg").textContent="Copie impossible ici."}});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+// change de page à minuit si l'appli reste ouverte
+let last=today();setInterval(()=>{const t=today();if(key(t)!==key(last)){if(key(cur)===key(norm(last)))cur=norm(t);last=t;render(true)}},60000);
+$("count").textContent=W.length;
+render(false);
+}
+</script>
+</body>
+</html>
